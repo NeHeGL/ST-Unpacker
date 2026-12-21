@@ -136,15 +136,26 @@ def _picture_pass(out: bytearray) -> None:
         out[base:base + 8] = b"".join(x.to_bytes(2, "big") for x in d)
 
 
+def _get_direct_length_tbl(st: _BitState, stages) -> int:
+    """Literal-run length from a stub-supplied table: ((bits, all_ones, add), ...), the last add also
+    applies when every stage reads all ones."""
+    n = 0
+    for bits, ones, add in stages:
+        n = st.get_bits(bits)
+        if n != ones:
+            return n + add
+    return n + stages[-1][2]
+
+
 def _decompress(packed: bytes, span: int, unpacked_len: int, width: int = 8,
-                old: bool = False, strict: bool = False) -> bytes:
+                old: bool = False, strict: bool = False, direct=None) -> bytes:
     st = _BitState(packed, span, width)
     out = bytearray(unpacked_len)
     upos = unpacked_len
 
     while True:
         if st.get_bit():
-            length = _get_direct_length(st)
+            length = _get_direct_length(st) if direct is None else _get_direct_length_tbl(st, direct)
             st.ppos -= length
             upos -= length
             if upos < 0 or st.ppos < 0:
