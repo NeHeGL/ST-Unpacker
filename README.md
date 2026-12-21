@@ -14,13 +14,19 @@ original (or in a folder you choose); the original is never changed or overwritt
 - Pick a row to see the details on the right: the format, the size it will unpack to, and where the result went.
 - **Supported formats** lists every packer this program understands and what is not supported yet.
 
-Run `ST Unpacker.exe` (or `start_app.bat` from the source) for the window, or from a command prompt:
+Run `st-unpack` with no arguments for the window (Windows: `st-unpack.exe`, or `start_app.bat` from the source), or
+from a terminal -- the same program does both, on Windows, Linux and macOS:
 
 ```
-python st_unpacker.py FILE...              unpack
-python st_unpacker.py FILE... --identify   show what was detected
-python st_unpacker.py --formats            list supported formats
+st-unpack FILE                  unpack FILE to FILE-unpacked.ext
+st-unpack FILE -o OUT           unpack FILE to OUT (a file name, or a folder)
+st-unpack FILE... [-o FOLDER]   several files at once
+st-unpack --identify FILE...    show what was detected
+st-unpack --formats             list supported formats
 ```
+
+An existing output file is never overwritten unless you add `--force`. From the source, use
+`python st_unpacker.py ...` in place of `st-unpack`, or `pip install .` to get the `st-unpack` command.
 
 Needs Python 3.10+ only (tkinter ships with it). No emulator and no other dependencies.
 
@@ -59,7 +65,12 @@ None or a dict of facts, and an `unpack(bytes, info)` that returns the original 
 window and command line pick it up automatically. Shared helpers live in `formats/_common.py` (backward bit reader,
 bit-plane pass) and `formats/_lsdcodec.py`.
 
-## Building the exe
+## Building the program
 
-Run `build.bat` (Python 3.13+ on the PATH). It creates a local `.venv`, installs PyInstaller and builds
-`dist\ST Unpacker.exe`. The icon is made by `make_icon.py`.
+One standalone executable per system, built with PyInstaller (the program itself has no other dependencies):
+
+- **Windows:** run `build.bat` (Python 3.13+ on the PATH) -> `dist\st-unpack.exe`.
+- **Linux / macOS:** run `sh build.sh` (Python 3.10+ with tkinter; on Linux install `python3-tk`) -> `dist/st-unpack`.
+
+The GitHub "Release" workflow builds all three. The icon is made by `make_icon.py`. The Linux and macOS builds have not
+yet been run by the author; reports are welcome.

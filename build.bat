@@ -1,5 +1,5 @@
 @echo off
-rem build.bat - builds the Release version of ST Unpacker: dist\ST Unpacker.exe
+rem build.bat - builds the Release version of ST Unpacker: dist\st-unpack.exe
 rem Uses Python 3.13 or newer from the PATH (offers to install Python with winget when it is missing).
 rem The GitHub "Release" workflow runs this same script, then zips the .exe with README.md and app_image.jpg.
 setlocal
@@ -38,12 +38,12 @@ echo Installing the build requirements...
 "%PY%" -m pip install --quiet -r requirements.txt pyinstaller
 if errorlevel 1 goto :fail
 
-echo Building dist\ST Unpacker.exe...
-"%PY%" -m PyInstaller "ST Unpacker.spec" --noconfirm --clean
+echo Building dist\st-unpack.exe...
+"%PY%" -m PyInstaller st-unpack.spec --noconfirm --clean
 if errorlevel 1 goto :fail
 
 echo.
-echo Done: %cd%\dist\ST Unpacker.exe
+echo Done: %cd%\dist\st-unpack.exe
 if not defined CI pause
 exit /b 0
 

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "st-unpacker"
+version = "0.1.0"
+description = "Unpack Atari ST programs and data files packed with many crunchers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+dependencies = []
+
+[project.scripts]
+st-unpack = "st_unpacker:main"
+
+[tool.setuptools]
+py-modules = ["core", "st_unpacker", "ui"]
+
+[tool.setuptools.packages.find]
+include = ["formats*"]

@@ -545,10 +545,10 @@ class App:
     def _out_path(self, src: Path) -> Path:
         folder = self.out_dir or src.parent
         ext = src.suffix or ".prg"
-        out = folder / f"{src.stem}_unpacked{ext}"
+        out = folder / f"{src.stem}-unpacked{ext}"
         n = 2
         while out.exists():                        # never overwrite anything
-            out = folder / f"{src.stem}_unpacked_{n}{ext}"
+            out = folder / f"{src.stem}-unpacked-{n}{ext}"
             n += 1
         return out
 
@@ -560,6 +560,8 @@ class App:
         try:
             if sys.platform == "win32":
                 subprocess.Popen(["explorer", "/select,", str(row["out"])])
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", "-R", str(row["out"])])
             else:
                 subprocess.Popen(["xdg-open", str(Path(row["out"]).parent)])
         except OSError:
