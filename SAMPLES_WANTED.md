@@ -12,7 +12,7 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 |---|---|
 | **Automation Packer 2.31 / 2.4 / 2.51** | files or programs packed with the older Automation versions (5.01 is done) |
 | **Automation 5.01 "chunked"** | `AU5!` files made in the multi-chunk mode |
-| **JAM Packer 2.4 / 3.0 / 4.0** | LZH, LZW, "Ice" and "V2" variants; data files and programs |
+| **JAM Packer** | plain `LZH!` / `LZW!` data files, JAM 2.4 / 3.0, and the "Ice" and "V2" modes of 4.0; only 4.0 self-extracting programs (LZH and LZW) have been seen |
 | **Pompey Pirates Packer 1.9** | data files; the marker is at the *end* of the file |
 | **Speed Packer v2** | files starting `SP20` |
 | **Sentry data files** | plain (not self-extracting) files that end `Snt2`; self-extracting Sentry programs work |
@@ -31,7 +31,7 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **Speed Packer v3** | one rare mode (first stream byte not zero) has no sample |
 | **Pack-Fire** | the plain `Fire` data-file header (v1.01) has no sample; v2 has just one |
 | **UPX** | method NRV2D is not implemented and has no sample; LZMA works (one sample, `upx.ttp`), and more LZMA files would help |
-| **Packed programs** | self-extracting programs from JAM, Pompey, Automation and Speed Packer have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry and Atomik programs are handled |
+| **Packed programs** | self-extracting programs from Pompey, Automation, Speed Packer and the older JAM versions have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry, Atomik and JAM 4.0 programs are handled |
 
 ## Files on the drive that fail
 

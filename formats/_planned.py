@@ -8,7 +8,7 @@ clear what is covered and what is next.  Remove a line when its plugin lands.
 PLANNED = [
     "Automation Packer v2.31 / 2.4 / 2.51 (5.01 is done; LSD! is done)",
     "Ice Packer v1.13 (signature at the end of the file; 2.x done)",
-    "JAM Packer v2.4 / 3.0 (LZH, V2) / 4.0 (LZH, LZW, Ice, V2)",
+    "JAM Packer data files, v2.4 / 3.0, and the Ice / V2 modes (4.0 LZH and LZW programs are done)",
     "Power Packer 3.0 / 4.0 (2.0 is done)",
     "Speed Packer v2.0 (SP20; v3 is done)",
     "Pompey Pirates Packer v1.9",
