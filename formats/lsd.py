@@ -35,7 +35,12 @@ def _chunks(data: bytes, start: int = 0):
 def _fits(data: bytes):
     def f(i: int) -> bool:
         chunks = list(_chunks(data, i))
-        return bool(chunks) and (chunks[-1][2] == len(data) or i == 0)
+        if not chunks:
+            return False
+        tail = data[chunks[-1][2]:]
+        # inside a program the block may be followed by an empty relocation table
+        padded = data[:2] == b"\x60\x1a" and len(tail) <= 16 and not any(tail)
+        return not tail or padded or i == 0
     return f
 
 

@@ -11,13 +11,14 @@ class BackwardBits:
     def __init__(self, data: bytes, start: int, end: int, width: int):
         self.d, self.pos, self.start = data, end, start
         self.width, self.mask, self.d7 = width, (1 << width) - 1, 0
+        self.order = "little"
 
     def refill(self) -> None:
         n = self.width // 8
         self.pos -= n
         if self.pos < self.start:
             raise ValueError("packed stream ran past its start; data is corrupt")
-        self.d7 = int.from_bytes(self.d[self.pos:self.pos + n], "little")
+        self.d7 = int.from_bytes(self.d[self.pos:self.pos + n], self.order)
 
     def bit(self) -> int:
         top = self.width - 1

@@ -26,13 +26,18 @@ def _s16(v: int) -> int:
     return v - 0x10000 if v & 0x8000 else v
 
 
-def decode_chunk(data: bytes, low: int, high: int, ulen: int, flag_word: int = 0) -> bytearray:
+def decode_chunk(data: bytes, low: int, high: int, ulen: int, flag_word: int = 0,
+                 width: int = 8) -> bytearray:
     """Decode one chunk.  `low` is where the stream starts, `high` the first
     byte after it.  `flag_word` (bit 15 set) means one extra pad byte at the end."""
     pos = high - 2
     if flag_word & 0x8000:
         pos -= 1
-    r = BackwardBits(data, low, pos, 8)
+    if width == 32:                     # Pack-Ice 1.13: big-endian longs, no flag word
+        pos = high
+    r = BackwardBits(data, low, pos, width)
+    if width == 32:
+        r.order = "big"
     r.refill()
     out = bytearray(ulen)
     o = ulen

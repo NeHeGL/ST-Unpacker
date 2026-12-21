@@ -6,6 +6,7 @@ from __future__ import annotations
 import struct
 
 from core import Format
+from formats._lsdcodec import decode_chunk
 
 ICE_SIGNATURES = (b"ICE!", b"Ice!", b"AU5!")   # AU5! = Automation Packer 5.01, an Ice 2.4 front end
 
@@ -216,6 +217,10 @@ def unpack_ice(data: bytes) -> bytes:
 
 
 def _detect(data: bytes):
+    if len(data) >= 16 and data[-4:] == b"Ice!":            # Pack-Ice 1.13: 8-byte trailer
+        n = struct.unpack_from(">I", data, len(data) - 8)[0]
+        if 0 < n <= 0x400000:
+            return {"summary": "Pack-Ice 1.13", "unpacked_size": n, "v113": True}
     try:
         i = identify_ice(data)
     except Exception:
@@ -232,8 +237,9 @@ FORMAT = Format(
     name='ICE',
     description='Pack-Ice 2.x / Automation 5.01',
     detect=_detect,
-    unpack=lambda data, info: unpack_ice(data),
+    unpack=lambda data, info: (bytes(decode_chunk(data, 0, len(data) - 8, info['unpacked_size'], width=32))
+                               if info.get('v113') else unpack_ice(data)),
     status='verified',
-    notes='ICE! (2.3x/2.4) and Ice! (2.2 and earlier) verified on 502 files; AU5! is the same stream as ICE!, checked against the original routine on 120 files; v1.13 not yet',
+    notes='ICE! (2.3x/2.4) and Ice! (2.2 and earlier) verified on 502 files; AU5! is the same stream as ICE!, checked against the original routine on 120 files; v1.13 checked on a single sample only',
     priority=40,
 )
