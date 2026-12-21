@@ -16,7 +16,7 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **Speed Packer v2** | files starting `SP20` |
 | **Sentry data files** | plain (not self-extracting) files that end `Snt2`; self-extracting Sentry programs work |
 | **Pawn (Ivory Dragon) packer** | files ending `PAWN` |
-| **TXIC, STCS, CHFI, IMP!** | any file packed with these |
+| **STCS, CHFI, IMP!** | any file packed with these (TXIC turned out to be the Jek coder and works) |
 | **Pack-Ice 1.13** | the old version whose marker is at the *end* of the file |
 | **Power Packer 3.0 / 4.0** | files starting `PP30` / `PP40` |
 | **RNC "old" layout, RNC method 2** | RNC files with a 12-byte header, or `RNC` followed by 02 |

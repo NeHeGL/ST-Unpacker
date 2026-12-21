@@ -1,4 +1,4 @@
-"""Jek Packer (Sharaz Jek, for Automation and Delight menu disks) -- data files.
+"""Jek Packer (Sharaz Jek, for Automation and Delight menu disks) and TXIC -- files that end with a trailer.
 
 The container is read from its end, backwards:
 
@@ -24,6 +24,7 @@ import struct
 from core import Format
 
 MAGIC = b"JEK!"
+MAGICS = (b"JEK!", b"TXIC")      # TXIC is the same coder under another name
 
 
 class _Bits:
@@ -100,23 +101,25 @@ def _decode(data: bytes):
 
 
 def _detect(data: bytes):
-    if len(data) < 24 or data[-4:] != MAGIC:
+    if len(data) < 24 or data[-4:] not in MAGICS:
         return None
     ulen = struct.unpack_from(">I", data, len(data) - 8)[0]
     if not 0 < ulen < 0x4000000:
         return None
-    return {"summary": "Jek Packer", "unpacked_size": ulen}
+    return {"summary": "Jek Packer" if data[-4:] == MAGIC else "TXIC packer", "unpacked_size": ulen}
 
 
 def _unpack(data: bytes, info: dict) -> bytes:
     out, check = _decode(data)
     info["checksum_left"] = check
+    if check:
+        raise ValueError("checksum does not come out right; a different version or corrupt data")
     return out
 
 
 FORMAT = Format(
     name="JEK",
-    description="Jek Packer (Sharaz Jek)",
+    description="Jek Packer (Sharaz Jek) / TXIC",
     detect=_detect,
     unpack=_unpack,
     status="partial",

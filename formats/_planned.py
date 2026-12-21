@@ -11,5 +11,5 @@ PLANNED = [
     "JAM Packer data files, v2.4 / 3.0, and the Ice / V2 modes (4.0 LZH and LZW programs are done)",
     "Power Packer 3.0 / 4.0 (2.0 is done)",
     "Speed Packer v2.0 (SP20; v3 is done)",
-    "TXIC, STCS, CHFI and IMP! packers",
+    "STCS, CHFI and IMP! packers",
 ]
