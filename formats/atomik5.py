@@ -31,9 +31,10 @@ def _s16(v: int) -> int:
     return v - 0x10000 if v & 0x8000 else v
 
 
-def _decompress(data: bytes, start: int, end: int, ulen: int):
+def _decompress(data: bytes, start: int, end: int, ulen: int, picture_byte: bool = True):
+    """`picture_byte` is False for self-extracting programs, whose stream has no trailing picture count."""
     r = BackwardBits(data, start, end, 8)
-    pictures = r.byte()
+    pictures = r.byte() if picture_byte else 0
     r.refill()
     out = bytearray(ulen)
     o = ulen

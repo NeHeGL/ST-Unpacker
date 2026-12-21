@@ -26,12 +26,12 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 
 | Format | The gap |
 |---|---|
-| **Atomik 3.1** | every one of the 82 Atomik files on the drive is the 3.3 layout; the 3.1 layout is written but never run on a real file |
+| **Atomik 3.1** | only self-extracting programs (3 of them) have been seen; a plain `ATOM` data file in the 3.1 layout has not |
 | **Power Packer 2.0** | the only samples are game archives with several blocks; a plain single `PP20` file has never been tried |
 | **Speed Packer v3** | one rare mode (first stream byte not zero) has no sample |
 | **Pack-Fire** | the plain `Fire` data-file header (v1.01) has no sample; v2 has just one |
 | **UPX** | method NRV2D is not implemented and has no sample; LZMA works (one sample, `upx.ttp`), and more LZMA files would help |
-| **Packed programs** | self-extracting `.PRG` files made with Atomik, Automation, JAM, Pompey or Speed Packer have not been seen; only Ice, PFX, Pack-Fire and UPX programs are handled |
+| **Packed programs** | self-extracting programs from JAM, Pompey, Automation and Speed Packer have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry and Atomik programs are handled |
 
 ## Files on the drive that fail
 
