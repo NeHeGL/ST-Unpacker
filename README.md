@@ -33,6 +33,7 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 - Atomik Cruncher 3.5
 - LSD! packer
 - Pack-Ice 2.x / Automation 5.01
+- Pack-Ice 2.x self-extracting programs
 - Sentry Packer (self-extracting programs)
 - Power Packer 2.0
 - Speed Packer v3
