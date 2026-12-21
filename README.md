@@ -49,6 +49,7 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 - Turbo Packer
 - Gremlin Packer
 - Degas Elite compressed pictures (PC1 / PC2 / PC3)
+- DuneGraph packed pictures (DC1 → DG1)
 - Spectrum 512 compressed pictures (SPC)
 - JAM Packer 4.0 data files
 - Power Packer 2.0
