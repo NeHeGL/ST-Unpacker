@@ -12,7 +12,7 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 |---|---|
 | **Automation Packer 2.31 / 2.4 / 2.51** | files or programs packed with the older Automation versions (5.01 is done) |
 | **Automation 5.01 "chunked"** | `AU5!` files made in the multi-chunk mode |
-| **JAM Packer** | plain `LZH!` / `LZW!` data files, JAM 2.4 / 3.0, and the "Ice" and "V2" modes of 4.0; only 4.0 self-extracting programs (LZH and LZW) have been seen |
+| **JAM Packer** | JAM 2.4 / 3.0, the "Ice" and "V2" modes of 4.0, and archives that hold several `LZH!` blocks (e.g. `HOD` in the Holocaust game); single-block 4.0 files and self-extracting programs work |
 | **Speed Packer v2** | files starting `SP20` |
 | **Sentry data files** | plain (not self-extracting) files that end `Snt2`; self-extracting Sentry programs work |
 | **Pawn (Ivory Dragon) packer** | files ending `PAWN` |
@@ -29,6 +29,8 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **Power Packer 2.0** | the only samples are game archives with several blocks; a plain single `PP20` file has never been tried |
 | **Speed Packer v3** | one rare mode (first stream byte not zero) has no sample |
 | **Pompey Pirates Packer** | works on 11 real programs and 2 data files (v1.9 and an older bit layout); `AUTO_PAK.PRG` (from the MUG UK sources) uses an older stub layout that does not decode yet, so more old-version files would help |
+| **Jek Packer** | only the `JEK!` picture files (11, all checksum-clean) have been seen; the older 1.x versions and Jek programs have not |
+| **Vice (Vic2 variant)** | the 4-byte-header `Vice` form; every real file is `Vic2` |
 | **Pack-Fire** | the plain `Fire` data-file header (v1.01) has no sample; v2 has just one |
 | **UPX** | method NRV2D is not implemented and has no sample; LZMA works (one sample, `upx.ttp`), and more LZMA files would help |
 | **Packed programs** | self-extracting programs from Automation, Speed Packer and the older JAM versions have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry, Atomik and JAM 4.0 programs are handled |

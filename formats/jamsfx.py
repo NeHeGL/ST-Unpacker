@@ -1,4 +1,4 @@
-"""JAM Packer 4.0 (LZH and LZW methods) -- self-extracting programs.
+"""JAM Packer 4.0 (LZH and LZW methods) -- plain files and self-extracting programs.
 
 A JAM-packed program is a start-up stub followed by an ``LZH!`` block:
 
@@ -218,6 +218,11 @@ def _decode_lzw(data: bytes, start: int, end: int, ulen: int) -> bytes:
 
 def _find(data: bytes):
     """Return (offset of the block, method) or (-1, None)."""
+    for magic, kind, extra in ((MAGIC, "lzh", 12), (MAGIC_LZW, "lzw", 0)):      # a plain packed file
+        if data[:4] == magic and len(data) >= 16:
+            ulen, plen = struct.unpack_from(">II", data, 4)
+            if 0 < ulen < 0x4000000 and plen > 12 and extra + plen <= len(data) and len(data) - (extra + plen) < 16:
+                return 0, kind
     if data[:2] != b"\x60\x1a" or len(data) < 28 + 0x200:
         return -1, None
     stub = data[28:28 + 0x800]
@@ -239,7 +244,7 @@ def _detect(data: bytes):
     if i < 0:
         return None
     ulen, plen = struct.unpack_from(">II", data, i + 4)
-    return {"summary": f"JAM Packer 4.0 ({kind.upper()}, self-extracting)", "unpacked_size": ulen,
+    return {"summary": f"JAM Packer 4.0 ({kind.upper()}" + (", packed program)" if i else ")"), "unpacked_size": ulen,
             "packed_len": plen, "offset": i, "method": kind}
 
 
@@ -256,14 +261,14 @@ def _unpack(data: bytes, info: dict) -> bytes:
         out = _decode_lzw(data, i + 12, i + info["packed_len"], info["unpacked_size"])
     else:
         out = _decode(data, i + 12, i + 12 + info["packed_len"], info["unpacked_size"])
-    if not _image_ok(out):
+    if i and not _image_ok(out):
         raise ValueError("unpacked data is not a TOS program")
     return out
 
 
 FORMAT = Format(
-    name="JAM_SFX",
-    description="JAM Packer 4.0 (LZH / LZW) self-extracting programs",
+    name="JAM",
+    description="JAM Packer 4.0 (LZH / LZW)",
     detect=_detect,
     unpack=_unpack,
     status="partial",
