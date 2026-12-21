@@ -27,9 +27,12 @@ def _fmt_size(n: int) -> str:
     return f"{n:,}"
 
 
-def unpacked_name(path: Path) -> str:
-    """FILE.ext -> FILE-unpacked.ext (a file with no extension gets FILE-unpacked)."""
-    return f"{path.stem}-unpacked{path.suffix}"
+def unpacked_name(path: Path, ext: str | None = None) -> str:
+    """FILE.ext -> FILE-unpacked.ext (a file with no extension gets FILE-unpacked); a format may name its
+    own extension (a compressed picture unpacks to an uncompressed one)."""
+    if ext:
+        ext = ext if path.suffix.isupper() or not path.suffix else ext.lower()
+    return f"{path.stem}-unpacked{ext if ext else path.suffix}"
 
 
 def run_cli(argv: list[str]) -> int:
@@ -85,7 +88,7 @@ def run_cli(argv: list[str]) -> int:
         if args.output and out_dir is None:
             out = args.output
         else:
-            out = (out_dir or path.parent) / unpacked_name(path)
+            out = (out_dir or path.parent) / unpacked_name(path, res.steps[-1].detection.info.get("out_ext"))
         if out.exists() and not args.force and out.resolve() != path.resolve():
             print(f"{path.name}: {out} already exists (use --force to overwrite)", file=sys.stderr)
             rc = 1

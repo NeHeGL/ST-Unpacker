@@ -542,9 +542,11 @@ class App:
             self.out_dir = Path(pick)
         self.out_box.selection_clear()
 
-    def _out_path(self, src: Path) -> Path:
+    def _out_path(self, src: Path, new_ext: str | None = None) -> Path:
         folder = self.out_dir or src.parent
         ext = src.suffix or ".prg"
+        if new_ext:                                # e.g. a compressed picture unpacks to an uncompressed one
+            ext = new_ext if ext.isupper() else new_ext.lower()
         out = folder / f"{src.stem}-unpacked{ext}"
         n = 2
         while out.exists():                        # never overwrite anything
@@ -588,7 +590,7 @@ class App:
                 res = self.reg.unpack(data)
                 if not res.steps:
                     raise ValueError(res.error or "Nothing could be unpacked.")
-                out = self._out_path(row["path"])
+                out = self._out_path(row["path"], res.steps[-1].detection.info.get("out_ext"))
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_bytes(res.data)
                 self.events.put(("done", iid, n, str(out), len(res.data),
