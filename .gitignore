@@ -18,3 +18,7 @@ Thumbs.db
 
 # Build output
 build_log.txt
+
+# Local tooling
+graphify-out/
+.claude/
