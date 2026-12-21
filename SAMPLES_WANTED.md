@@ -1,0 +1,52 @@
+# Sample files wanted
+
+ST Unpacker was written from the original depackers and checked against them on every real file we had.
+Anything below could not be checked, or could not be done, because there was no real packed file to try.
+If you can find an example (any size, a few KB is fine), a copy of it is the most useful thing there is.
+
+A scan of the whole Atari hard drive (76,430 files) found 1,435 files this program recognises. These are the gaps.
+
+## Formats with no sample at all (not supported yet)
+
+| Format | What to look for |
+|---|---|
+| **Automation Packer 2.31 / 2.4 / 2.51** | files or programs packed with the older Automation versions (5.01 is done) |
+| **Automation 5.01 "chunked"** | `AU5!` files made in the multi-chunk mode |
+| **JAM Packer 2.4 / 3.0 / 4.0** | LZH, LZW, "Ice" and "V2" variants; data files and programs |
+| **Pompey Pirates Packer 1.9** | data files; the marker is at the *end* of the file |
+| **Speed Packer v2** | files starting `SP20` |
+| **Sentry v2.05** | files starting `2tnS` |
+| **Pawn (Ivory Dragon) packer** | files ending `PAWN` |
+| **TXIC, STCS, CHFI, IMP!** | any file packed with these |
+| **Pack-Ice 1.13** | the old version whose marker is at the *end* of the file |
+| **Power Packer 3.0 / 4.0** | files starting `PP30` / `PP40` |
+| **RNC "old" layout, RNC method 2** | RNC files with a 12-byte header, or `RNC` followed by 02 |
+
+## Formats that work, but with a part nobody has seen
+
+| Format | The gap |
+|---|---|
+| **Atomik 3.1** | every one of the 82 Atomik files on the drive is the 3.3 layout; the 3.1 layout is written but never run on a real file |
+| **Power Packer 2.0** | the only samples are game archives with several blocks; a plain single `PP20` file has never been tried |
+| **Speed Packer v3** | one rare mode (first stream byte not zero) has no sample |
+| **Pack-Fire** | the plain `Fire` data-file header (v1.01) has no sample; v2 has just one |
+| **UPX** | method NRV2D is not implemented and has no sample; LZMA works (one sample, `upx.ttp`), and more LZMA files would help |
+| **Packed programs** | self-extracting `.PRG` files made with Atomik, Automation, JAM, Pompey or Speed Packer have not been seen; only Ice, PFX, Pack-Fire and UPX programs are handled |
+
+## Files on the drive that fail
+
+These are recognised as packed but do not decode. They are worth a look by someone who knows the game or tool.
+
+| File | What happens |
+|---|---|
+| `GFAGAMES\stf35\...\GFADRAFT\DRAFTDXF.PRG` | a Pack-Ice program; neither this program nor the original Multi-Depacker routines decode it |
+| `[HD]\UV\UTOPOS\UUTOPOS\TRACK12.DAT` | Pack-Ice data; same result |
+| `[HD]\D\DOODLEB\FILES\DBD`, `[HD]\R\RODLAND\FILES\RLD` | RNC game archives (116 and 157 chunks); do not decode as standard RNC |
+| `[HD]\T\TURRIC2\FILES\TDA`, `[HD]\T\TURRICAN\FILES\TUR` | Power Packer game archives; blocks are mixed with other data |
+| `[HD]\E\EXTERM2\FILES\E.ST`, `[HD]\O\ONSLAUG\FILES\ONI` | Pack-Fire game archives |
+
+Most of these are game data bundles holding several packed pieces, which one-block unpacking cannot open.
+
+## Where to send them
+
+See the note at the bottom of the **Supported formats** window.

@@ -1,0 +1,1 @@
+# ST Unpacker needs only Python 3.10+ (tkinter ships with it). Nothing to install.
