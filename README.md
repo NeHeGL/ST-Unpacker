@@ -45,7 +45,9 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 - JAM Packer 4.0 self-extracting programs (LZH and LZW)
 - Pompey Pirates Packer 1.9
 - Vic2 / Vice
-- Jek Packer
+- Jek Packer / TXIC
+- Turbo Packer
+- Gremlin Packer
 - JAM Packer 4.0 data files
 - Power Packer 2.0
 - Speed Packer v3

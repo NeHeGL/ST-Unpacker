@@ -31,6 +31,7 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **Pompey Pirates Packer** | works on 11 real programs and 2 data files (v1.9 and an older bit layout); `AUTO_PAK.PRG` (from the MUG UK sources) uses an older stub layout that does not decode yet, so more old-version files would help |
 | **Jek Packer** | only the `JEK!` picture files (11, all checksum-clean) have been seen; the older 1.x versions and Jek programs have not |
 | **Vice (Vic2 variant)** | the 4-byte-header `Vice` form; every real file is `Vic2` |
+| **Turbo Packer, Gremlin Packer** | Turbo works on 205 files and Gremlin on 18, all data files; a packed *program* from either has not been seen (the Gremlin files may also be only the tail of a larger container) |
 | **Pack-Fire** | the plain `Fire` data-file header (v1.01) has no sample; v2 has just one |
 | **UPX** | method NRV2D is not implemented and has no sample; LZMA works (one sample, `upx.ttp`), and more LZMA files would help |
 | **Packed programs** | self-extracting programs from Automation, Speed Packer and the older JAM versions have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry, Atomik and JAM 4.0 programs are handled |
