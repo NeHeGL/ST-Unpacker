@@ -22,3 +22,6 @@ build_log.txt
 # Local tooling
 graphify-out/
 .claude/
+
+# Personal notes
+RESUME.md
