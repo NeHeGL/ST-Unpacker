@@ -15,7 +15,7 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **JAM Packer 2.4 / 3.0 / 4.0** | LZH, LZW, "Ice" and "V2" variants; data files and programs |
 | **Pompey Pirates Packer 1.9** | data files; the marker is at the *end* of the file |
 | **Speed Packer v2** | files starting `SP20` |
-| **Sentry v2.05** | files starting `2tnS` |
+| **Sentry data files** | plain (not self-extracting) files that end `Snt2`; self-extracting Sentry programs work |
 | **Pawn (Ivory Dragon) packer** | files ending `PAWN` |
 | **TXIC, STCS, CHFI, IMP!** | any file packed with these |
 | **Pack-Ice 1.13** | the old version whose marker is at the *end* of the file |
