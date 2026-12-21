@@ -37,6 +37,7 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 - Sentry Packer (self-extracting programs)
 - Atomik Cruncher 3.1 / 3.3 / 3.5 self-extracting programs
 - JAM Packer 4.0 self-extracting programs (LZH and LZW)
+- Pompey Pirates Packer 1.9
 - Power Packer 2.0
 - Speed Packer v3
 - Rob Northen Compression, method 1

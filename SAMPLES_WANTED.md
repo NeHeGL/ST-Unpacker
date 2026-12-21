@@ -13,7 +13,6 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **Automation Packer 2.31 / 2.4 / 2.51** | files or programs packed with the older Automation versions (5.01 is done) |
 | **Automation 5.01 "chunked"** | `AU5!` files made in the multi-chunk mode |
 | **JAM Packer** | plain `LZH!` / `LZW!` data files, JAM 2.4 / 3.0, and the "Ice" and "V2" modes of 4.0; only 4.0 self-extracting programs (LZH and LZW) have been seen |
-| **Pompey Pirates Packer 1.9** | data files; the marker is at the *end* of the file |
 | **Speed Packer v2** | files starting `SP20` |
 | **Sentry data files** | plain (not self-extracting) files that end `Snt2`; self-extracting Sentry programs work |
 | **Pawn (Ivory Dragon) packer** | files ending `PAWN` |
@@ -29,9 +28,10 @@ A scan of the whole Atari hard drive (76,430 files) found 1,435 files this progr
 | **Atomik 3.1** | only self-extracting programs (3 of them) have been seen; a plain `ATOM` data file in the 3.1 layout has not |
 | **Power Packer 2.0** | the only samples are game archives with several blocks; a plain single `PP20` file has never been tried |
 | **Speed Packer v3** | one rare mode (first stream byte not zero) has no sample |
+| **Pompey Pirates Packer** | works on 11 real programs and 2 data files (v1.9 and an older bit layout); `AUTO_PAK.PRG` (from the MUG UK sources) uses an older stub layout that does not decode yet, so more old-version files would help |
 | **Pack-Fire** | the plain `Fire` data-file header (v1.01) has no sample; v2 has just one |
 | **UPX** | method NRV2D is not implemented and has no sample; LZMA works (one sample, `upx.ttp`), and more LZMA files would help |
-| **Packed programs** | self-extracting programs from Pompey, Automation, Speed Packer and the older JAM versions have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry, Atomik and JAM 4.0 programs are handled |
+| **Packed programs** | self-extracting programs from Automation, Speed Packer and the older JAM versions have not been seen; Ice, PFX, Pack-Fire, UPX, Sentry, Atomik and JAM 4.0 programs are handled |
 
 ## Files on the drive that fail
 
