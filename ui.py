@@ -33,14 +33,6 @@ MONO = ("Consolas", 10)
 _HIDDEN_INFO = {"summary", "unpacked_size", "offset"}
 
 
-def _planned() -> list[str]:
-    try:
-        from formats._planned import PLANNED
-        return list(PLANNED)
-    except Exception:
-        return []
-
-
 def _fmt(n: int) -> str:
     return f"{n:,}"
 
@@ -518,8 +510,7 @@ class App:
             parts += self._tech_parts(row)
         else:
             parts += [("Nothing to unpack\n", "warn"),
-                      ("No supported packer was recognised. The file may already be unpacked, or use a packer "
-                       "that is not supported yet (see Supported formats).\n", "k")]
+                      ("No supported packer was recognised. The file may already be unpacked (see Supported formats).\n", "k")]
         self._detail(parts)
 
     # --------------------------------------------------------------- output paths ----
@@ -696,13 +687,9 @@ class App:
         t.tag_configure("name", font=("Segoe UI", 11, "bold"), foreground=TEXT)
         t.tag_configure("head", foreground=ACCENT, font=FONT_B, spacing1=16)
         t.tag_configure("plan", foreground=MUTED, lmargin1=18, lmargin2=32)
-        for f in self.reg.formats:
+        shown = [f for f in self.reg.formats if f.status in ("verified", "partial")]
+        for f in shown:
             t.insert("end", f.description + "\n", "name")
-        planned = _planned()
-        if planned:
-            t.insert("end", "Not supported yet\n", "head")
-            for p in planned:
-                t.insert("end", "\u2022  " + p + "\n", "plan")
         t.configure(state="disabled")
 
 

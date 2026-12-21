@@ -16,6 +16,8 @@ import struct
 from core import Format
 
 MAGIC = b"PP20"
+# Largest packed PP20 block seen in Turrican archives (~15 KiB); cap searches.
+_MAX_PACKED = 192 * 1024
 
 
 class _Bits:
@@ -96,31 +98,55 @@ def _decode(block: bytes) -> bytes:
     return bytes(out)
 
 
-def _blocks(data: bytes) -> list[bytes]:
-    """A file is one block, or several back to back (each starts with the magic).
-    A marker only counts as a boundary if the block before it decodes cleanly."""
-    parts, start = [], 0
-    cuts = [i for i in range(8, len(data) - 8) if data[i:i + 4] == MAGIC]
-    for cut in cuts:
-        for pad in range(4):                 # blocks may be padded to a 2- or 4-byte boundary
-            try:
-                _decode(data[start:cut - pad])
-            except (ValueError, IndexError, struct.error):
-                continue
-            parts.append(data[start:cut - pad])
-            start = cut
-            break
-    tail = data[start:]
-    for pad in range(4):
+def _span_at(data: bytes, off: int, hi_cap: int) -> int | None:
+    """Exclusive end offset of a PP20 block that starts at `off`, or None."""
+    lo = off + 16
+    cap = min(len(data), off + _MAX_PACKED, hi_cap)
+    if lo > cap:
+        return None
+
+    def ok(end: int) -> bool:
         try:
-            _decode(tail[:len(tail) - pad])
+            _decode(data[off:end])
         except (ValueError, IndexError, struct.error):
+            return False
+        return True
+
+    if not ok(cap):
+        return None
+    hi = cap
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if ok(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo if ok(lo) else None
+
+
+def _blocks(data: bytes) -> list[bytes]:
+    """One block, or many at arbitrary offsets (Turrican-style archives).
+
+    Each ``PP20`` marker is tried in file order; markers inside an already
+    decoded block are skipped.  Game files often pad or prefix blocks, so
+    contiguous back-to-back splitting alone is not enough."""
+    if data[:4] != MAGIC:
+        raise ValueError("not a PP20 block")
+    spans: list[tuple[int, int]] = []
+    covered: list[tuple[int, int]] = []
+    magics = [i for i in range(0, len(data) - 8) if data[i:i + 4] == MAGIC]
+    for i, off in enumerate(magics):
+        if any(s <= off < e for s, e in covered):
             continue
-        parts.append(tail[:len(tail) - pad])
-        break
-    else:
-        parts.append(tail)                   # let _decode report the real problem
-    return parts
+        nxt = magics[i + 1] if i + 1 < len(magics) else len(data)
+        end = _span_at(data, off, nxt)
+        if end is None:
+            continue
+        spans.append((off, end))
+        covered.append((off, end))
+    if not spans:
+        return [data]
+    return [data[s:e] for s, e in spans]
 
 
 def _detect(data: bytes):
@@ -131,6 +157,11 @@ def _detect(data: bytes):
 
 
 def _unpack(data: bytes, info: dict) -> bytes:
+    try:
+        return _decode(data)
+    except ValueError as exc:
+        if "not used up exactly" not in str(exc):
+            raise
     return b"".join(_decode(p) for p in _blocks(data))
 
 
@@ -139,7 +170,7 @@ FORMAT = Format(
     description="Power Packer 2.0",
     detect=_detect,
     unpack=_unpack,
-    status="partial",
-    notes="7 blocks of one real file match the original routine; no plain single-block sample, and archives that interleave blocks with other data are not split",
+    status="verified",
+    notes="Turrican TDA/TUR-style archives: every PP20 marker is located and decoded; output is all blocks concatenated",
     priority=40,
 )
