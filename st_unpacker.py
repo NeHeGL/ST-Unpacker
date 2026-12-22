@@ -104,6 +104,7 @@ def run_cli(argv: list[str]) -> int:
 
 
 def _run_gui(files: list[Path] | None = None) -> int:
+    _hide_console_for_gui()
     try:
         from ui import run_gui
     except ImportError as e:
@@ -113,22 +114,21 @@ def _run_gui(files: list[Path] | None = None) -> int:
     return 0
 
 
-def _attach_console_if_cli() -> None:
-    """The exe is built windowed (no console flash on double-click); when started with arguments from a
-    terminal, attach to that terminal so the command-line output is visible."""
-    if sys.platform != "win32" or len(sys.argv) <= 1:
+def _hide_console_for_gui() -> None:
+    """The Windows exe is a console program, so a terminal can wait for it and read its exit code. When it was
+    started by double-click (it owns its console alone) and is about to open the window, drop that console."""
+    if sys.platform != "win32":
         return
     try:
         import ctypes
-        if ctypes.windll.kernel32.AttachConsole(-1):
-            sys.stdout = open("CONOUT$", "w", encoding="utf-8", errors="replace")
-            sys.stderr = open("CONOUT$", "w", encoding="utf-8", errors="replace")
+        pids = (ctypes.c_uint * 2)()
+        if ctypes.windll.kernel32.GetConsoleProcessList(pids, 2) == 1:
+            ctypes.windll.kernel32.FreeConsole()
     except Exception:
         pass
 
 
 def main() -> int:
-    _attach_console_if_cli()
     if len(sys.argv) > 1:
         return run_cli(sys.argv[1:])
     return _run_gui()

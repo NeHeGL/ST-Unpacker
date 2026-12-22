@@ -33,9 +33,9 @@ exe = EXE(
     upx=False,
     upx_exclude=[],
     runtime_tmpdir=None,
-    # Windows: a windowed exe (no console flash on double-click) that attaches to the terminal when given
-    # arguments; Linux/macOS: an ordinary console program that also opens the window when run bare.
-    console=(sys.platform != 'win32'),
+    # A console program on every system, so a terminal waits for it and gets its exit code. Run with no
+    # arguments it opens the window (on Windows it drops its console first).
+    console=True,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
