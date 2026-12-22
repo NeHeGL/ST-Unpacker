@@ -79,9 +79,32 @@ def _decode(data: bytes, end: int, ulen: int) -> bytes:
     return bytes(out)
 
 
+def _program_stream(data: bytes):
+    """ByteKiller 2.0 on a program: a depacker stub, then a 12-byte header
+    (packed length, unpacked length, checksum seed) and the stream, which runs
+    to the end of the file.  Rebuilt into the trailer layout the decoder reads."""
+    if data[:2] != b"\x60\x1a":
+        return None
+    for i in range(28, min(len(data) - 16, 4000), 2):
+        packed, ulen, seed = struct.unpack_from(">III", data, i)
+        stop = i + 12 + packed
+        if packed % 4 or not 0 < packed or not 0 < ulen <= 0x400000 or not len(data) - 4 <= stop <= len(data):
+            continue
+        buf = data[i + 12:stop] + struct.pack(">II", seed, ulen)
+        try:
+            _decode(buf, len(buf), ulen)
+        except (ValueError, IndexError):
+            continue
+        return buf, ulen
+    return None
+
+
 def _detect(data: bytes):
     if len(data) < 16:
         return None
+    hit = _program_stream(data)
+    if hit is not None:
+        return {"summary": "ByteKiller 2.0 (packed program)", "unpacked_size": hit[1], "program": True}
     end = len(data) - 4 if data[-4:] == MAGIC else len(data)
     if end % 4:
         return None
@@ -97,12 +120,19 @@ def _detect(data: bytes):
             "unpacked_size": ulen, "end": end}
 
 
+def _unpack(data: bytes, info: dict) -> bytes:
+    if info.get("program"):
+        buf, ulen = _program_stream(data)
+        return _decode(buf, len(buf), ulen)
+    return _decode(data, info["end"], info["unpacked_size"])
+
+
 FORMAT = Format(
     name="BYTEKILLER",
     description="LSD 1.5 / JAM 1.x data (ByteKiller style)",
     detect=_detect,
-    unpack=lambda data, info: _decode(data, info["end"], info["unpacked_size"]),
+    unpack=_unpack,
     status="partial",
-    notes="checked on test samples only",
+    notes="LSD 1.5 / JAM 1.x checked on test samples; ByteKiller 2.0 programs checked on real files",
     priority=90,
 )
