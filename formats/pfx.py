@@ -11,12 +11,28 @@ from core import Format
 RING_PREFILL = 4078          # LZSS ring-buffer prefix: 4078 spaces
 RING_SIZE    = 4096          # ring modulus (12-bit address space)
 MIN_MATCH    = 3             # minimum back-reference copy length
-PFX_BANNER_RE = re.compile(rb"LArc's PFX ([0-9.]+[A-Z]?)")
+PFX_BANNER_RE = re.compile(rb"LArc's PFX ([0-9.]+[A-Za-z]?)")
 
 
 # ---------------------------------------------------------------------------
 # Detection
 # ---------------------------------------------------------------------------
+
+def _identify_embedded_lz5(packed: bytes):
+    """A stub with no banner whose own text segment carries an LHarc -lz5-
+    header followed by the stream (PFX 1.6): the size fields in that header
+    must account for the rest of the file."""
+    i = packed.find(b"-lz5-", 28, 4000)
+    if i < 0 or i < 30:
+        return None
+    hdr = i - 2
+    start = hdr + 2 + packed[hdr]
+    csize, osize = struct.unpack_from("<II", packed, i + 5)
+    if not (0 < csize and 0 < osize <= 0x1000000 and len(packed) - 16 <= start + csize <= len(packed)):
+        return None
+    return {"version": "1.6", "stub_size": start, "unpacked_size": osize,
+            "lz5_start": start, "lz5_csize": csize}
+
 
 def identify_pfx(packed: bytes) -> dict:
     if packed[:2] != b"\x60\x1a":
@@ -25,6 +41,9 @@ def identify_pfx(packed: bytes) -> dict:
     stub = packed[28:28 + text_len]
     m = PFX_BANNER_RE.search(stub)
     if m is None:
+        emb = _identify_embedded_lz5(packed)
+        if emb is not None:
+            return emb
         raise ValueError("Not a PFX-packed program (banner not found in stub)")
     data_len = struct.unpack_from(">I", packed, 6)[0]
     data_seg = packed[28 + text_len:28 + text_len + data_len]
@@ -114,6 +133,12 @@ def unpack_pfx(packed: bytes) -> bytes:
     Returns the raw original TOS file bytes (header + text + data + reloc).
     """
     info = identify_pfx(packed)
+    if "lz5_start" in info:
+        raw = _decompress(packed[info["lz5_start"]:info["lz5_start"] + info["lz5_csize"]], info["unpacked_size"])
+        tos = bytes(raw[RING_PREFILL:RING_PREFILL + info["unpacked_size"]])
+        if tos[:2] != b"\x60\x1a":
+            raise ValueError("Decompressed content does not start with $601A")
+        return tos
     text_len = info["stub_size"]
     data_len  = struct.unpack_from(">I", packed, 6)[0]
     data_seg  = packed[28 + text_len:28 + text_len + data_len]
