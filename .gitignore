@@ -19,10 +19,22 @@ Thumbs.db
 # Build output
 build_log.txt
 
-# Local tooling
-graphify-out/
-.claude/
-
 # Personal notes
 RESUME.md
 
+
+
+# AI / editor tooling
+graphify-out/
+.graphifyrc
+.cursor/
+.claude/
+CLAUDE.md
+refresh_app.sh
+
+# Logs and local scratch
+*.log
+.env
+.env.*
+.vscode/
+.idea/

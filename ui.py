@@ -13,7 +13,6 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
-import webbrowser
 from pathlib import Path
 from tkinter import filedialog, ttk
 
@@ -141,6 +140,8 @@ class App:
         tk.Label(head, text="ST Unpacker", bg=BG, fg=TEXT, font=FONT_H).pack(side="left")
         self.count_lbl = tk.Label(head, text="", bg=BG, fg=ACCENT, font=FONT)
         self.count_lbl.pack(side="left", padx=14, pady=(8, 0))
+        tk.Label(head, text="by Jeff Molofee (NeHe)", bg=BG, fg=MUTED, font=FONT).pack(
+            side="right", pady=(8, 0))
         tk.Label(r, text="Decompress packed Atari ST programs and data files. Drop files anywhere in this window.",
                  bg=BG, fg=MUTED, font=FONT_S, anchor="w").pack(fill="x", padx=18)
 
@@ -639,10 +640,10 @@ class App:
         w.title("Supported formats")
         w.configure(bg=BG)
         scale = max(1.0, self.root.winfo_fpixels("1i") / 96.0)
-        gw = min(int(720 * scale), int(self.root.winfo_screenwidth() * 0.9))
-        gh = min(int(640 * scale), int(self.root.winfo_screenheight() * 0.9))
+        gw = min(int(780 * scale), int(self.root.winfo_screenwidth() * 0.9))
+        gh = min(int(480 * scale), int(self.root.winfo_screenheight() * 0.9))
         w.geometry(f"{gw}x{gh}")
-        w.minsize(min(int(520 * scale), gw), min(int(420 * scale), gh))
+        w.minsize(min(int(560 * scale), gw), min(int(360 * scale), gh))
         w.transient(self.root)
         self._dark_titlebar(w)
         icon = Path(getattr(sys, "_MEIPASS", Path(__file__).parent)) / "icon.ico"
@@ -653,44 +654,54 @@ class App:
                 pass
         tk.Label(w, text="Supported formats", bg=BG, fg=TEXT, font=FONT_H).pack(anchor="w", padx=18, pady=(14, 8))
         ttk.Button(w, text="Close", command=w.destroy).pack(side="bottom", anchor="e", padx=18, pady=12)
-        note = tk.Text(w, height=3, bg=BG, fg=MUTED, relief="flat", font=FONT_S, wrap="word", borderwidth=0,
-                       highlightthickness=0, cursor="arrow")
-        note.pack(side="bottom", fill="x", padx=18, pady=(8, 0))
-        note.tag_configure("link", foreground=ACCENT, underline=True)
-        note.insert("end", "An Atari ST file that is packed but not listed here, or one that is listed and will not unpack? "
-                           "Please get in touch, ideally with the file: ")
-        for i, (label, url) in enumerate((("github.com/NeHeGL", "https://github.com/NeHeGL"), ("nehe.me", "https://nehe.me"))):
-            if i:
-                note.insert("end", " or ")
-            tag = f"l{i}"
-            note.insert("end", label, ("link", tag))
-            note.tag_bind(tag, "<Button-1>", lambda e, u=url: webbrowser.open(u))
-            note.tag_bind(tag, "<Enter>", lambda e: note.configure(cursor="hand2"))
-            note.tag_bind(tag, "<Leave>", lambda e: note.configure(cursor="arrow"))
-        note.insert("end", ".")
-        note.configure(state="disabled")
         frame = tk.Frame(w, bg=PANEL)
         frame.pack(fill="both", expand=True, padx=18)
         sb = ttk.Scrollbar(frame, orient="vertical")
+        canvas = tk.Canvas(frame, bg=PANEL, highlightthickness=0, borderwidth=0)
+        canvas.pack(side="left", fill="both", expand=True)
+        sb.configure(command=canvas.yview)
 
-        def _scroll(lo, hi):  # show the bar only when the text really is longer than the window
+        def _scroll(lo, hi):
             sb.set(lo, hi)
             if float(lo) <= 0.001 and float(hi) >= 0.999:
                 sb.pack_forget()
             elif not sb.winfo_ismapped():
-                sb.pack(side="right", fill="y", before=t)
-        t = tk.Text(frame, bg=PANEL, fg=TEXT, relief="flat", wrap="word", font=FONT, padx=16, pady=10,
-                    borderwidth=0, highlightthickness=0, cursor="arrow", yscrollcommand=_scroll,
-                    spacing1=3, spacing3=3)
-        t.pack(side="left", fill="both", expand=True)
-        sb.configure(command=t.yview)
-        t.tag_configure("name", font=("Segoe UI", 11, "bold"), foreground=TEXT)
-        t.tag_configure("head", foreground=ACCENT, font=FONT_B, spacing1=16)
-        t.tag_configure("plan", foreground=MUTED, lmargin1=18, lmargin2=32)
-        shown = [f for f in self.reg.formats if f.status in ("verified", "partial")]
-        for f in shown:
-            t.insert("end", f.description + "\n", "name")
-        t.configure(state="disabled")
+                sb.pack(side="right", fill="y", before=canvas)
+
+        canvas.configure(yscrollcommand=_scroll)
+        inner = tk.Frame(canvas, bg=PANEL)
+        win = canvas.create_window((0, 0), window=inner, anchor="nw")
+
+        def _size_inner(_event=None) -> None:
+            canvas.configure(scrollregion=canvas.bbox("all"))
+            canvas.itemconfigure(win, width=canvas.winfo_width())
+
+        inner.bind("<Configure>", _size_inner)
+        canvas.bind("<Configure>", _size_inner)
+
+        def _wheel(event) -> str:
+            # Windows / macOS mouse wheel; ignore if content fits.
+            if canvas.bbox("all") and canvas.winfo_height() < (canvas.bbox("all")[3] - canvas.bbox("all")[1]):
+                canvas.yview_scroll(int(-event.delta / 120), "units")
+            return "break"
+
+        canvas.bind_all("<MouseWheel>", _wheel)
+        w.bind("<Destroy>", lambda e, c=canvas: c.unbind_all("<MouseWheel>") if e.widget is w else None)
+
+        list_font = ("Segoe UI", 9)
+        shown = [f.description for f in self.reg.formats if f.status in ("verified", "partial")]
+        mid = (len(shown) + 1) // 2
+        left, right = shown[:mid], shown[mid:]
+        col_l = tk.Frame(inner, bg=PANEL)
+        col_r = tk.Frame(inner, bg=PANEL)
+        col_l.pack(side="left", fill="both", expand=True, padx=(14, 8), pady=10)
+        col_r.pack(side="left", fill="both", expand=True, padx=(8, 14), pady=10)
+        for name in left:
+            tk.Label(col_l, text=name, bg=PANEL, fg=TEXT, font=list_font, anchor="w",
+                     justify="left").pack(fill="x", pady=1)
+        for name in right:
+            tk.Label(col_r, text=name, bg=PANEL, fg=TEXT, font=list_font, anchor="w",
+                     justify="left").pack(fill="x", pady=1)
 
 
 def run_gui(registry) -> None:

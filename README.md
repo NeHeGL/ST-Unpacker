@@ -70,6 +70,7 @@ None or a dict of facts, and an `unpack(bytes, info)` that returns the original 
 window and command line pick it up automatically. Shared helpers live in `formats/_common.py` (backward bit reader,
 bit-plane pass) and `formats/_lsdcodec.py`.
 
+
 ## Building the program
 
 One standalone executable per system, built with PyInstaller (the program itself has no other dependencies):
@@ -79,3 +80,14 @@ One standalone executable per system, built with PyInstaller (the program itself
 
 The GitHub "Release" workflow builds all three. The icon is made by `make_icon.py`. The Linux and macOS builds have not
 yet been run by the author; reports are welcome.
+
+## Background, and a note on the RG site
+
+I built this tool to deal with packed files I had downloaded from the net. It covers about 20 different pack formats.
+While trying to fix two that were still giving me trouble, I found the
+[RG site](https://rg.atari.org/tools/rg-pack/index.html). No code was copied from it. I referenced the site to work
+out and resolve the errors I still had, and the unpackers here are my own code.
+
+Having seen it, I can only say their work is amazing. Their tool unpacks more than 170 pack formats, many times what
+this project handles, and the site also holds a full history of the packers used on the Atari. If you have any interest
+in Atari packers, I highly recommend you visit their site. It is well worth your time.
