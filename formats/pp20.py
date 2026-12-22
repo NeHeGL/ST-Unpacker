@@ -149,14 +149,41 @@ def _blocks(data: bytes) -> list[bytes]:
     return [data[s:e] for s, e in spans]
 
 
+def _embedded(data: bytes):
+    """A PP20 block inside an executable (depacker stub in front, at most a few
+    zero bytes of relocation data behind).  The stream must be used up exactly,
+    which makes a false hit on a stray 'PP20' very unlikely."""
+    if data[:2] != b"\x60\x1a":
+        return None
+    i = data.find(MAGIC, 1)
+    while i >= 0:
+        for cut in range(0, 17):
+            end = len(data) - cut
+            if cut and any(data[end:]):
+                break
+            try:
+                out = _decode(data[i:end])
+            except (ValueError, IndexError):
+                continue
+            return i, end, len(out)
+        i = data.find(MAGIC, i + 1)
+    return None
+
+
 def _detect(data: bytes):
     if data[:4] != MAGIC or len(data) < 16:
-        return None
+        hit = _embedded(data)
+        if hit is None:
+            return None
+        return {"summary": "Power Packer 2.0 (packed program)", "unpacked_size": hit[2],
+                "offset": hit[0], "end": hit[1]}
     return {"summary": "Power Packer 2.0", "unpacked_size": int.from_bytes(data[-4:-1], "big"),
             "offset_bits": list(data[4:8])}
 
 
 def _unpack(data: bytes, info: dict) -> bytes:
+    if "end" in info:
+        return _decode(data[info["offset"]:info["end"]])
     try:
         return _decode(data)
     except ValueError as exc:
