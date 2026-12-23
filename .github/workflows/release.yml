@@ -1,7 +1,7 @@
 name: Release
 
 # The one way a release is made: run this workflow from the Actions tab with a version (e.g. v1.2.3).
-# It builds the standalone program on Windows, Linux and macOS (build.bat / build.sh, the same scripts
+# It builds the standalone program on Windows, Linux and macOS (Apple silicon and Intel) (build.bat / build.sh, the same scripts
 # people use locally) and publishes one archive per system with README.md, LICENSE and app_image.jpg.
 
 on:
@@ -30,6 +30,7 @@ jobs:
           - { os: windows-latest, name: windows-x64 }
           - { os: ubuntu-latest, name: linux-x64 }
           - { os: macos-latest, name: macos-arm64 }
+          - { os: macos-15-intel, name: macos-x64 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -94,7 +95,7 @@ jobs:
             echo "## $APP_TITLE $VERSION"; echo
             if [ -n "$NOTES" ]; then echo "### What's new"; echo "$NOTES"; echo; fi
             echo "### Download"
-            echo "One archive per system: Windows x64, Linux x64, macOS (Apple silicon). Each holds the program (\`st-unpack\`), README.md, LICENSE and app_image.jpg. Extract it and run it; nothing to install."
+            echo "One archive per system: Windows x64, Linux x64, macOS Apple silicon (arm64) and macOS Intel (x64). Each holds the program (\`st-unpack\`), README.md, LICENSE and app_image.jpg. Extract it and run it; nothing to install."
             echo
             echo "Run it with no arguments to open the window, or from a terminal: \`st-unpack FILE [-o OUT]\`."
           } > release-notes.md
