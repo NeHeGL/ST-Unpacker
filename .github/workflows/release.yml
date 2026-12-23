@@ -64,7 +64,7 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then cp dist/st-unpack.exe release/; else cp dist/st-unpack release/; chmod +x release/st-unpack; fi
           cp README.md LICENSE app_image.jpg release/
           cd release
-          zip -r "../${ZIP_BASE}-${{ inputs.version }}-${{ matrix.name }}.zip" .
+          python -m zipfile -c "../${ZIP_BASE}-${{ inputs.version }}-${{ matrix.name }}.zip" *
 
       - uses: actions/upload-artifact@v4
         with:
