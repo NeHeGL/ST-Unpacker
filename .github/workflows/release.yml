@@ -73,6 +73,9 @@ jobs:
 
   release:
     needs: build
+    # publish whatever built (a slow or failed macOS runner must not hold back Windows and Linux);
+    # re-running the failed macOS job later adds its zip to the same release
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
