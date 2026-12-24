@@ -78,10 +78,13 @@ bit-plane pass) and `formats/_lsdcodec.py`.
 One standalone executable per system, built with PyInstaller (the program itself has no other dependencies):
 
 - **Windows:** run `build.bat` (Python 3.13+ on the PATH) -> `dist\st-unpack.exe`.
-- **Linux / macOS:** run `sh build.sh` (Python 3.10+ with tkinter; on Linux install `python3-tk`) -> `dist/st-unpack`.
+- **Linux / macOS:** run `sh build.sh` (Python 3.10+ with tkinter; on Debian/Ubuntu install `python3-tk` and `python3-venv`) -> `dist/st-unpack`.
 
-The GitHub "Release" workflow builds all three. The icon is made by `make_icon.py`. The Linux and macOS builds have not
-yet been run by the author; reports are welcome.
+PyInstaller cannot cross-compile, so run the script on the system you are building for.
+
+Releases hold Windows and Linux downloads; on a Mac, build from the source with `sh build.sh`. The GitHub "Release"
+workflow builds the downloads. The icon is made by `make_icon.py`. The Linux and macOS builds have not yet been run by
+the author; reports are welcome.
 
 ## Background, and a note on the RG site
 
