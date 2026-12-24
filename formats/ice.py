@@ -16,9 +16,23 @@ ICE_SIGNATURES = (b"ICE!", b"Ice!", b"AU5!")   # AU5! = Automation Packer 5.01, 
 # ---------------------------------------------------------------------------
 
 def find_ice_signature(data: bytes) -> int:
-    """Returns the byte offset of the earliest 'ICE!' / 'Ice!' signature, or -1 if not found."""
-    hits = [i for i in (data.find(sig) for sig in ICE_SIGNATURES) if i >= 0]
-    return min(hits) if hits else -1
+    """Returns the byte offset of the header signature, or -1 if not found.
+
+    A depacker stub holds the magic too, as the constant it compares against (the Automation 5.01 program
+    stub does), so inside a program a hit just past the stub whose packed length reaches the end of the file wins."""
+    hits = []
+    for sig in ICE_SIGNATURES:
+        i = data.find(sig)
+        while i >= 0:
+            hits.append(i)
+            i = data.find(sig, i + 1)
+    hits.sort()
+    for i in hits if data[:2] == b"\x60\x1a" else ():
+        if i + 8 <= len(data) and i < 0x1000:
+            span = struct.unpack_from(">I", data, i + 4)[0]
+            if span > 12 and len(data) - 0x40 <= i + span <= len(data):
+                return i
+    return hits[0] if hits else -1
 
 
 def identify_ice(data: bytes) -> dict:

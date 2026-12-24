@@ -40,7 +40,9 @@ def _fits(data: bytes):
         tail = data[chunks[-1][2]:]
         # inside a program the block may be followed by an empty relocation table
         padded = data[:2] == b"\x60\x1a" and len(tail) <= 16 and not any(tail)
-        return not tail or padded or i == 0
+        # a program that keeps the block as its data segment has its stub's relocation table after it
+        in_data = data[:2] == b"\x60\x1a" and i == 28 + int.from_bytes(data[2:6], "big") and len(tail) <= 64
+        return not tail or padded or in_data or i == 0
     return f
 
 
