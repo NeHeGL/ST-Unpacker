@@ -30,6 +30,13 @@ An existing output file is never overwritten unless you add `--force`. From the 
 
 Needs Python 3.10+ only (tkinter ships with it). No emulator and no other dependencies.
 
+## New in 1.0.1
+
+- Programs packed with **Automation 5.01** now unpack. The depacker stub carries the `AU5!` marker too, and it was
+  being mistaken for the start of the packed data.
+- Programs packed with **Automation 2.3r / 2.5r** (an `LSD!` block followed by the program's relocation table) are now
+  recognised and unpacked.
+
 ## Supported formats
 
 - UPX (Atari TOS)
@@ -40,8 +47,8 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 - LSD 1.5 / JAM 1.x data (ByteKiller style)
 - Atomik Cruncher 3.1 / 3.3, data and self-extracting programs
 - Atomik Cruncher 3.5
-- LSD! packer
-- Pack-Ice 2.x / Automation 5.01, data and self-extracting programs
+- LSD! packer, including programs packed with Automation 2.3r / 2.5r
+- Pack-Ice 2.x, data and self-extracting programs, including Automation 5.01 packed programs
 - Pompey Pirates Packer 1.9
 - Power Packer 2.0
 - Speed Packer v3
