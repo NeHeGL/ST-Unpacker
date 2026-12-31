@@ -36,7 +36,7 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 
 ### v2.0.0
 
-- **Added:** a Mac download. Linux is built from the source (`sh setup.sh`).
+- **Added:** ready-made Mac and Linux downloads.
 - **Changed:** one setup script for each system: `setup.bat` and `setup.sh`.
 - No changes to the program itself on Windows.
 
