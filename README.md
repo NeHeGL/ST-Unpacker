@@ -1,21 +1,10 @@
 # ST Unpacker
 
-**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
+**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, run `sh setup.sh` from the source. macOS is untested.
 
-## Easy setup (from the source code)
+## Setup (from the source code)
 
-Download the source (**Code**, then **Download ZIP**) and unzip it. Then:
-
-- **Windows:** double-click `setup.bat`.
-- **Linux and macOS:** run `sh setup.sh`.
-
-A small window offers **Start app**, **Build single program**, **Add shortcuts** and **Install / repair**. It installs what is needed, and asks before installing Python or other tools.
-
-![ST Unpacker](app_image.jpg)
-
-Unpacks Atari ST programs and data files packed with common crunchers. Drop files on the window (or press
-**Add files**), check what was detected, press **Unpack**. Results are saved as a new file next to each
-original (or in a folder you choose); the original is never changed or overwritten.
+Run `setup.bat` (Windows) or `sh setup.sh` (Linux, macOS). It prepares everything the first time, then lets you **start the app** or **build an .exe**.
 
 ## Using it
 
@@ -45,8 +34,8 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 
 ### v2.0.0
 
-- **Changed:** Linux and macOS are built from the source (`build_linux.sh`, `build_mac.sh`); releases hold the Windows download only. macOS is untested.
-- The build scripts are now `build_windows.bat`, `build_linux.sh` and `build_mac.sh`.
+- **Changed:** Linux and macOS are built from the source (`sh setup.sh`); releases hold the Windows download only. macOS is untested.
+- One setup script for each system: `setup.bat` and `setup.sh`.
 - No changes to the program itself on Windows.
 
 ## New in 1.0.1
@@ -91,21 +80,6 @@ Add one file to `formats/` that defines `FORMAT = Format(...)` (see `core.py`): 
 None or a dict of facts, and an `unpack(bytes, info)` that returns the original file. Nothing else changes; the
 window and command line pick it up automatically. Shared helpers live in `formats/_common.py` (backward bit reader,
 bit-plane pass) and `formats/_lsdcodec.py`.
-
-## Building the program
-
-One standalone executable per system, built with PyInstaller (the program itself has no other dependencies):
-
-- **Windows:** run `build_windows.bat` (Python 3.13+ on the PATH) -> `dist\st-unpack.exe`.
-- **Linux / macOS:** run `sh build_linux.sh` or `sh build_mac.sh` (Python 3.10+ with tkinter; on Debian/Ubuntu install `python3-tk` and `python3-venv`) -> `dist/st-unpack`.
-
-On Ubuntu, Debian and Mint the Linux scripts install the system packages they need (`sudo` asks for your password).
-
-PyInstaller cannot cross-compile, so run the script on the system you are building for.
-
-Releases hold the Windows download only; on Linux or a Mac, build from the source with `sh build_linux.sh` or `sh build_mac.sh`. The GitHub
-"Release" workflow builds the Windows download. Windows, Linux and macOS build files are included, but only Windows has
-been tested thoroughly; reports are welcome.
 
 ## Background, and a note on the RG site
 
