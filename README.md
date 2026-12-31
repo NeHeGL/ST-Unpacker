@@ -30,6 +30,14 @@ An existing output file is never overwritten unless you add `--force`. From the 
 
 Needs Python 3.10+ only (tkinter ships with it). No emulator and no other dependencies.
 
+## What's New
+
+### v2.0.0
+
+- **Changed:** Linux and macOS are built from the source (`build_linux.sh`, `build_mac.sh`); releases hold the Windows download only. macOS is untested.
+- The build scripts are now `build_windows.bat`, `build_linux.sh` and `build_mac.sh`.
+- No changes to the program itself on Windows.
+
 ## New in 1.0.1
 
 - Programs packed with **Automation 5.01** now unpack. The depacker stub carries the `AU5!` marker too, and it was
