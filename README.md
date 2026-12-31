@@ -1,10 +1,10 @@
 # ST Unpacker
 
-**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, run `sh setup.sh` from the source. macOS is untested.
+**Runs on Windows, Mac and Linux.** Ready-made downloads for each are on the [Releases page](https://github.com/NeHeGL/ST-Unpacker/releases/latest). The Mac version hasn't been tried on a real Mac: if you have one, please test it and open an issue.
 
 ## Setup (from the source code)
 
-To build the Linux and Mac version, download the source code first: **Code**, then **Download ZIP** (or `git clone`). The release download is only the Windows program.
+You only need this if you'd rather build it yourself: download the source code (**Code**, then **Download ZIP**, or `git clone`).
 
 Run `setup.bat` (Windows) or `sh setup.sh` (Linux, macOS). It prepares everything the first time, then lets you **start the app** or **build an .exe**.
 
@@ -36,8 +36,8 @@ Needs Python 3.10+ only (tkinter ships with it). No emulator and no other depend
 
 ### v2.0.0
 
-- **Changed:** Linux and macOS are built from the source (`sh setup.sh`); releases hold the Windows download only. macOS is untested.
-- One setup script for each system: `setup.bat` and `setup.sh`.
+- **Added:** a Mac download. Linux is built from the source (`sh setup.sh`).
+- **Changed:** one setup script for each system: `setup.bat` and `setup.sh`.
 - No changes to the program itself on Windows.
 
 ## New in 1.0.1
