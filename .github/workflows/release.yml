@@ -27,7 +27,7 @@ env:
   ZIP_BASE: "ST-Unpacker"
 
 jobs:
-  build:
+  win-release:
     if: ${{ !inputs.mac_only }}
     strategy:
       fail-fast: false
@@ -66,7 +66,7 @@ jobs:
           path: ${{ env.ZIP_BASE }}-${{ inputs.version }}-${{ matrix.name }}.zip
 
   release:
-    needs: build
+    needs: win-release
     # publish whatever built; re-running a failed job later adds its zip to the same release
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -103,9 +103,9 @@ jobs:
           files: artifacts/*.zip
 
   # A Mac download for the same release: built and briefly started on GitHub's Mac, not tried on a real one.
-  mac:
-    needs: build
-    if: ${{ always() && (inputs.mac_only || needs.build.result == 'success') }}
+  mac-release:
+    needs: win-release
+    if: ${{ always() && (inputs.mac_only || needs.win-release.result == 'success') }}
     runs-on: macos-latest
     timeout-minutes: 30
     permissions:
