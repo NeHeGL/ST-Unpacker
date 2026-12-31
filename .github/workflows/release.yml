@@ -1,8 +1,8 @@
 name: Release
 
 # The one way a release is made: run this workflow from the Actions tab with a version (e.g. v1.2.3).
-# It builds the standalone program on Windows (build_windows.bat, the same script people use locally) and
-# publishes it with README.md, LICENSE and app_image.jpg. Linux and macOS users build with build_linux.sh or build_mac.sh.
+# It builds the standalone program on Windows (setup.bat, the same script people use locally) and
+# publishes it with README.md, LICENSE and app_image.jpg. Linux and macOS users build with setup.sh.
 
 on:
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
 
       - name: Build
         shell: cmd
-        run: call build_windows.bat ${{ inputs.version }}
+        run: call .\setup.bat build ${{ inputs.version }}
 
       - name: Check the command line works
         shell: bash
@@ -83,7 +83,7 @@ jobs:
             echo "### Download"
             echo "Windows x64: the program (\`st-unpack.exe\`), README.md, LICENSE and app_image.jpg. Extract it and run it; nothing to install."
             echo
-            echo "There is no Linux or macOS download; build it from the source with \`sh build_linux.sh\` or \`sh build_mac.sh\`."
+            echo "There is no Linux or macOS download; build it from the source with \`sh setup.sh\`."
             echo
             echo "Run it with no arguments to open the window, or from a terminal: \`st-unpack FILE [-o OUT]\`."
           } > release-notes.md
