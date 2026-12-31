@@ -1,8 +1,8 @@
 name: Release
 
 # The one way a release is made: run this workflow from the Actions tab with a version (e.g. v1.2.3).
-# It builds the standalone program on Windows and Linux (build.bat / build.sh, the same scripts
-# people use locally) and publishes one archive per system with README.md, LICENSE and app_image.jpg.
+# It builds the standalone program on Windows (build_windows.bat, the same script people use locally) and
+# publishes it with README.md, LICENSE and app_image.jpg. Linux and macOS users build with build_linux.sh or build_mac.sh.
 
 on:
   workflow_dispatch:
@@ -28,7 +28,6 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, name: windows-x64 }
-          - { os: ubuntu-latest, name: linux-x64 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -37,30 +36,20 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Linux needs tkinter for the window
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y python3-tk
-
-      - name: Build (Windows)
-        if: runner.os == 'Windows'
+      - name: Build
         shell: cmd
-        run: call build.bat ${{ inputs.version }}
-
-      - name: Build (Linux)
-        if: runner.os != 'Windows'
-        run: sh build.sh
+        run: call build_windows.bat ${{ inputs.version }}
 
       - name: Check the command line works
         shell: bash
         run: |
-          if [ "$RUNNER_OS" = "Windows" ]; then exe="dist/st-unpack.exe"; else exe="dist/st-unpack"; fi
-          "$exe" --formats | head -3
+          dist/st-unpack.exe --formats | head -3
 
       - name: Package
         shell: bash
         run: |
           mkdir -p release
-          if [ "$RUNNER_OS" = "Windows" ]; then cp dist/st-unpack.exe release/; else cp dist/st-unpack release/; chmod +x release/st-unpack; fi
+          cp dist/st-unpack.exe release/
           cp README.md LICENSE app_image.jpg release/
           cd release
           python -m zipfile -c "../${ZIP_BASE}-${{ inputs.version }}-${{ matrix.name }}.zip" *
@@ -92,9 +81,9 @@ jobs:
             echo "## $APP_TITLE $VERSION"; echo
             if [ -n "$NOTES" ]; then echo "### What's new"; echo "$NOTES"; echo; fi
             echo "### Download"
-            echo "One archive per system: Windows x64 and Linux x64. Each holds the program (\`st-unpack\`), README.md, LICENSE and app_image.jpg. Extract it and run it; nothing to install."
+            echo "Windows x64: the program (\`st-unpack.exe\`), README.md, LICENSE and app_image.jpg. Extract it and run it; nothing to install."
             echo
-            echo "There is no macOS download; on a Mac, build it from the source with \`sh build.sh\`."
+            echo "There is no Linux or macOS download; build it from the source with \`sh build_linux.sh\` or \`sh build_mac.sh\`."
             echo
             echo "Run it with no arguments to open the window, or from a terminal: \`st-unpack FILE [-o OUT]\`."
           } > release-notes.md
