@@ -104,7 +104,7 @@ On Ubuntu, Debian and Mint the Linux scripts install the system packages they ne
 PyInstaller cannot cross-compile, so run the script on the system you are building for.
 
 Releases hold the Windows download only; on Linux or a Mac, build from the source with `sh build_linux.sh` or `sh build_mac.sh`. The GitHub
-"Release" workflow builds the Windows download. The icon is made by `make_icon.py`. Windows, Linux and macOS build files are included, but only Windows has
+"Release" workflow builds the Windows download. Windows, Linux and macOS build files are included, but only Windows has
 been tested thoroughly; reports are welcome.
 
 ## Background, and a note on the RG site
