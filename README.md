@@ -2,6 +2,15 @@
 
 **Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
 
+## Easy setup (from the source code)
+
+Download the source (**Code**, then **Download ZIP**) and unzip it. Then:
+
+- **Windows:** double-click `setup.bat`.
+- **Linux and macOS:** run `sh setup.sh`.
+
+A small window offers **Start app**, **Build single program**, **Add shortcuts** and **Install / repair**. It installs what is needed, and asks before installing Python or other tools.
+
 ![ST Unpacker](app_image.jpg)
 
 Unpacks Atari ST programs and data files packed with common crunchers. Drop files on the window (or press
@@ -16,7 +25,7 @@ original (or in a folder you choose); the original is never changed or overwritt
 - Pick a row to see the details on the right: the format, the size it will unpack to, and where the result went.
 - **Supported formats** lists every packer this program understands.
 
-Run `st-unpack` with no arguments for the window (Windows: `st-unpack.exe`, or `start_app.bat` from the source), or
+Run `st-unpack` with no arguments for the window (Windows: `st-unpack.exe`, or `setup.bat` from the source), or
 from a terminal -- the same program does both, on Windows, Linux and macOS:
 
 ```
