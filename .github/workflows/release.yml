@@ -29,12 +29,7 @@ env:
 jobs:
   win-release:
     if: ${{ !inputs.mac_only }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: windows-latest, name: windows-x64 }
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
 
@@ -58,27 +53,10 @@ jobs:
           cp dist/st-unpack.exe release/
           cp README.md LICENSE app_image.jpg release/
           cd release
-          python -m zipfile -c "../${ZIP_BASE}-${{ inputs.version }}-${{ matrix.name }}.zip" *
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.name }}
-          path: ${{ env.ZIP_BASE }}-${{ inputs.version }}-${{ matrix.name }}.zip
-
-  release:
-    needs: win-release
-    # publish whatever built; re-running a failed job later adds its zip to the same release
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/download-artifact@v8
-        with:
-          path: artifacts
-          merge-multiple: true
+          python -m zipfile -c "../${ZIP_BASE}-${{ inputs.version }}-windows-x64.zip" *
 
       - name: Write the release notes
+        shell: bash
         env:
           NOTES: ${{ inputs.notes }}
           VERSION: ${{ inputs.version }}
@@ -89,7 +67,7 @@ jobs:
             echo "### Download"
             echo "Windows x64: the program (\`st-unpack.exe\`), README.md, LICENSE and app_image.jpg. Extract it and run it; nothing to install."
             echo
-            echo "There is no Linux or macOS download; build it from the source with \`sh setup.sh\`."
+            echo "Linux and Mac can also be built from the source with \`sh setup.sh\`. There is no Linux download."
             echo
             echo "Run it with no arguments to open the window, or from a terminal: \`st-unpack FILE [-o OUT]\`."
           } > release-notes.md
@@ -100,7 +78,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: ${{ env.APP_TITLE }} ${{ inputs.version }}
           body_path: release-notes.md
-          files: artifacts/*.zip
+          files: ${{ env.ZIP_BASE }}-${{ inputs.version }}-windows-x64.zip
 
   # A Mac download for the same release: built and briefly started on GitHub's Mac, not tried on a real one.
   mac-release:
