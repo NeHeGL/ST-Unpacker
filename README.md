@@ -1,5 +1,7 @@
 # ST Unpacker
 
+**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
+
 ![ST Unpacker](app_image.jpg)
 
 Unpacks Atari ST programs and data files packed with common crunchers. Drop files on the window (or press
